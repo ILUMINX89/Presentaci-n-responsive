@@ -8,27 +8,73 @@
 </head>
 <body>
 
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#home">Inicio</a></li>
-        <li><a href="#about">Sobre mí</a></li>
-        <li><a href="#projects">Proyectos</a></li>
-        <li><a href="#contact">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <nav>
+    <ul class="nav_bar">
+      <li>
+        <a href="#home">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Inicio</span>
+        </a>
+      </li>
+      <li>
+        <a href="#about">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Sobre mí</span>
+        </a>
+      </li>
+      <li>
+        <a href="#projects">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Proyectos</span>
+        </a>
+      </li>
+      <li>
+        <a href="#contact">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Contacto</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
 
-  <main id="home">
-    <section class="hero">
+  <main>
+    <section class="hero" id="home">
       <div class="hero-text">
         <h1>Hola, soy Esteban</h1>
         <p>Desarrollador Frontend en formación</p>
       </div>
 
       <div class="hero-image">
-        Imagen
+        <img src="https://radioanimex.com/wp-content/uploads/2024/09/fondo-programador.jpg" alt="">
       </div>
+    </section>
+
+    <section id="about">
+      <h2>Sobre mí</h2>
+      <p>Aquí va la información sobre mí.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Proyectos</h2>
+      <p>Aquí irán mis proyectos.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contacto</h2>
+      <p>Aquí va el formulario o datos de contacto.</p>
     </section>
   </main>
 
