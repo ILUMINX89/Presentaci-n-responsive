@@ -98,6 +98,125 @@ main section.active {
   justify-content: center; /* Centrar horizontalmente */
 }
 
+/* Estilos para la sección Sobre mí */
+#about {
+  padding: 2rem;
+}
+
+.about-container {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-avatar {
+  flex-shrink: 0;
+}
+
+.about-avatar img {
+  display: flex;
+  width: 18rem;
+  border-radius: 6rem;
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #00ff99;
+}
+
+.about-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: normal;
+}
+
+.about-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.about-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: #f5f5f5;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-icon {
+  font-size: 1.5rem;
+}
+
+.info-item span:last-child {
+  color: #333;
+  font-weight: 500;
+}
+
+/* Animaciones de transición entre secciones - SLIDE */
+.fade-out {
+  animation: slideOut 0.3s ease-out forwards;
+}
+
+.fade-in {
+  animation: slideIn 0.3s ease-in forwards;
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 768px) {
   body {
     background: black;
@@ -105,23 +224,23 @@ main section.active {
   
   /* Hacer que el nav sea más responsive */
   nav {
-    width: 90%; /* Ocupa el 90% del ancho */
-    max-width: 400px; /* Máximo 400px */
+    width: 90%;
+    max-width: 400px;
   }
   
   nav ul {
-    flex-wrap: wrap; /* Permite que los items se envuelvan */
-    gap: 1rem; /* Reduce el espacio entre items */
-    justify-content: center; /* Centra los items */
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
   }
   
   nav ul li {
-    flex: 0 0 45%; /* Cada item ocupa 45% del ancho (2 por fila) */
+    flex: 0 0 45%;
   }
   
   nav ul li a {
-    justify-content: center; /* Centra el contenido del link */
-    padding: 0.5rem; /* Añade un poco de padding */
+    justify-content: center;
+    padding: 0.5rem;
   }
   
   .hero {
@@ -129,7 +248,6 @@ main section.active {
     text-align: center;
     color: white;
   }
-  
   
   main section.active {
     flex-direction: column;
@@ -148,5 +266,49 @@ main section.active {
   
   section {
     color: white;
+  }
+  
+  /* Estilos responsive para About */
+  #about {
+    padding: 1rem;
+  }
+  
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .about-avatar img {
+    width: 12rem;
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+  
+  .about-content h2,
+  .about-content h3 {
+    color: white;
+  }
+  
+  .about-description {
+    color: #ddd;
+    margin-bottom: 2rem;
+  }
+  
+  .about-info {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas (2 y 2) */
+    gap: 0.8rem;
+  }
+  
+  .info-item {
+    background: rgba(255, 255, 255, 0.1);
+    flex-direction: column; /* Icono arriba, texto abajo */
+    text-align: center;
+    padding: 1rem 0.5rem;
+  }
+  
+  .info-item span:last-child {
+    color: white;
+    font-size: 0.9rem;
   }
 }

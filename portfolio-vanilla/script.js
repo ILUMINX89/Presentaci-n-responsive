@@ -2,21 +2,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll("nav a");
   const sections = document.querySelectorAll("main section");
 
-  // Función para mostrar una sección específica
+  // Función para mostrar una sección específica con animación
   function showSection(targetId) {
-    // Ocultar todas las secciones
+    // Primero hacer fade out de la sección actual
     sections.forEach(section => {
-      section.classList.remove("active");
-      section.style.display = "none";
+      if (section.classList.contains("active")) {
+        section.classList.add("fade-out");
+        
+        // Después de la animación, ocultarla
+        setTimeout(() => {
+  section.classList.remove("active", "fade-out");
+  section.style.display = "none";
+}, 500); 
+
+      }
     });
 
-    // Mostrar la sección seleccionada
-    const targetSection = document.querySelector(targetId);
-    if (targetSection) {
-      targetSection.style.display = "block";
-      targetSection.classList.add("active");
-    }
-
+    // Luego hacer fade in de la nueva sección
+    setTimeout(() => {
+  const targetSection = document.querySelector(targetId);
+  if (targetSection) {
+    targetSection.style.display = "flex";
+    setTimeout(() => {
+      targetSection.classList.add("active", "fade-in");
+      
+      setTimeout(() => {
+        targetSection.classList.remove("fade-in");
+      }, 500); // ⬅️ Cambiar de 300 a 500
+    }, 10);
+  }
+}, 500);
     // Actualizar el estado activo en la navegación
     links.forEach(link => {
       link.classList.remove("active");
@@ -26,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Agregar evento click a cada link
   links.forEach(link => {
     link.addEventListener("click", (e) => {
-      e.preventDefault(); // Prevenir recarga de página
+      e.preventDefault();
 
       const targetId = link.getAttribute("href");
       showSection(targetId);
